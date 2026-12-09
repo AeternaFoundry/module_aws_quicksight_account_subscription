@@ -23,6 +23,10 @@ Optional:
     - reader_pro_group
     - realm
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -30,22 +34,27 @@ EOT
     authentication_method            = string
     edition                          = string
     notification_email               = string
-    reader_pro_group                 = optional(list(string))
-    reader_group                     = optional(list(string))
-    last_name                        = optional(string)
-    iam_identity_center_instance_arn = optional(string)
-    first_name                       = optional(string)
-    email_address                    = optional(string)
-    directory_id                     = optional(string)
-    aws_account_id                   = optional(string)
-    realm                            = optional(string)
-    author_pro_group                 = optional(list(string))
-    author_group                     = optional(list(string))
-    admin_pro_group                  = optional(list(string))
-    admin_group                      = optional(list(string))
     active_directory_name            = optional(string)
+    admin_group                      = optional(list(string))
+    admin_pro_group                  = optional(list(string))
+    author_group                     = optional(list(string))
+    author_pro_group                 = optional(list(string))
+    aws_account_id                   = optional(string)
     contact_number                   = optional(string)
+    directory_id                     = optional(string)
+    email_address                    = optional(string)
+    first_name                       = optional(string)
+    iam_identity_center_instance_arn = optional(string)
+    last_name                        = optional(string)
+    reader_group                     = optional(list(string))
+    reader_pro_group                 = optional(list(string))
+    realm                            = optional(string)
     region                           = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
